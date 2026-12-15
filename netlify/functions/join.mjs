@@ -21,55 +21,44 @@ export const handler = async (event) => {
     "Access-Control-Allow-Methods": "POST, OPTIONS"
   };
 
-  const send = (statusCode, data) => ({
-    statusCode,
-    headers,
-    body: JSON.stringify(data)
-  });
-
   if (event.httpMethod === "OPTIONS") {
     return {
-      statusCode: 204,
+      statusCode: 200,
       headers,
       body: ""
     };
   }
 
   if (event.httpMethod !== "POST") {
-    return send(405, {
-      error: "POST method required"
-    });
+    return {
+      statusCode: 405,
+      headers,
+      body: JSON.stringify({
+        success: false,
+        message: "Method not allowed"
+      })
+    };
   }
 
   try {
-    const auth =
-      event.headers.authorization ||
-      event.headers.Authorization ||
-      "";
+    const authHeader = event.headers.authorization ||
+      event.headers.Authorization;
 
-    if (!auth.startsWith("Bearer ")) {
-      return send(401, {
-        error: "Please login first"
-      });
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      throw new Error("Please login again.");
     }
 
-    const decoded = await admin.auth().verifyIdToken(
-      auth.substring(7)
-    );
+    const idToken = authHeader.split("Bearer ")[1];
+
+    const decodedToken = await admin.auth().verifyIdToken(idToken);
+    const uid = decodedToken.uid;
 
     const data = JSON.parse(event.body || "{}");
-
-    const tournamentId = String(
-      data.tournamentId || ""
-    ).trim();
+    const tournamentId = String(data.tournamentId || "").trim();
 
     if (!tournamentId || tournamentId.includes("/")) {
-      return send(400, {
-        error: "Invalid tournament ID"
-      });
+      throw new Error("Invalid tournament ID.");
     }
-
-    const uid = decoded.uid;
 
     const userRef = db.collection("users").doc(uid);
 
@@ -77,48 +66,77 @@ export const handler = async (event) => {
       .collection("tournaments")
       .doc(tournamentId);
 
-    const safeId = Buffer
-      .from(tournamentId)
-      .toString("base64url");
+    const joinId =
+      uid + "_" +
+      Buffer.from(tournamentId).toString("base64url");
 
-    const joinRef = db
-      .collection("joinRequests")
-      .doc(uid + "_" + safeId);
+    const joinRef = db.collection("joinRequests").doc(joinId);
 
-    const result = await db.runTransaction(async (tx) => {
+    // This document controls access to the Room ID and Password.
+    const accessId = uid + "_" + tournamentId;
 
-      // پہلے تمام ضروری ڈیٹا پڑھیں
-      const joinDoc = await tx.get(joinRef);
-      const userDoc = await tx.get(userRef);
-      const tournamentDoc = await tx.get(tournamentRef);
+    const accessRef = db.collection("roomAccess").doc(accessId);
 
-      if (joinDoc.exists) {
-        throw new Error("ALREADY_JOINED");
+    const result = await db.runTransaction(async (transaction) => {
+
+      // All transaction reads happen before writes.
+      const joinSnap = await transaction.get(joinRef);
+      const userSnap = await transaction.get(userRef);
+      const tournamentSnap = await transaction.get(tournamentRef);
+      const accessSnap = await transaction.get(accessRef);
+
+      if (!userSnap.exists) {
+        throw new Error("Player account not found.");
       }
 
-      if (!userDoc.exists) {
-        throw new Error("USER_NOT_FOUND");
+      if (!tournamentSnap.exists) {
+        throw new Error("Tournament not found.");
       }
 
-      if (!tournamentDoc.exists) {
-        throw new Error("TOURNAMENT_NOT_FOUND");
+      const user = userSnap.data();
+      const tournament = tournamentSnap.data();
+
+      // Repair access for an existing successful join.
+      if (joinSnap.exists) {
+        const oldJoin = joinSnap.data();
+
+        if (
+          oldJoin.playerUid === uid &&
+          String(oldJoin.status || "").toLowerCase() === "joined"
+        ) {
+          if (!accessSnap.exists) {
+            transaction.set(accessRef, {
+              uid: uid,
+              playerUid: uid,
+              tournamentId: tournamentId,
+              joined: true,
+              createdAt: admin.firestore.FieldValue.serverTimestamp()
+            });
+          }
+
+          return {
+            alreadyJoined: true,
+            balance: Number(
+              user.balance !== undefined ? user.balance : user.coins || 0
+            ),
+            slotNumber: oldJoin.slotNumber || null
+          };
+        }
+
+        throw new Error("You have already submitted a request for this tournament.");
       }
 
-      const user = userDoc.data();
-      const tournament = tournamentDoc.data();
-
-      // Tournament کھلا ہے یا بند؟
-      const status = String(
-        tournament.status ||
-        tournament.Status ||
-        "Open"
+      const tournamentStatus = String(
+        tournament.status || tournament.Status || "Open"
       ).toLowerCase();
 
-      if (status !== "open") {
-        throw new Error("TOURNAMENT_CLOSED");
+      if (
+        tournamentStatus !== "open" &&
+        tournamentStatus !== "upcoming"
+      ) {
+        throw new Error("This tournament is not open for joining.");
       }
 
-      // Entry Fee
       const fee = Number(
         tournament.entryFee ??
         tournament.fee ??
@@ -127,17 +145,16 @@ export const handler = async (event) => {
       );
 
       if (!Number.isFinite(fee) || fee < 0) {
-        throw new Error("INVALID_FEE");
+        throw new Error("Invalid tournament entry fee.");
       }
 
-      // Mode کے مطابق Slots
       const mode = String(
         tournament.mode ||
         tournament.Mode ||
         ""
-      ).toLowerCase();
+      ).toLowerCase().trim();
 
-      const modeCapacity = {
+      const capacityMap = {
         "br solo": 48,
         "solo": 48,
         "br duo": 30,
@@ -147,158 +164,147 @@ export const handler = async (event) => {
         "lone wolf duo": 4
       };
 
-      const savedCapacity = Number(
-        tournament.maxPlayers
+      const maxPlayers = Number(
+        tournament.maxPlayers ||
+        capacityMap[mode] ||
+        0
       );
 
-      const maxPlayers =
-        Number.isFinite(savedCapacity) && savedCapacity > 0
-          ? savedCapacity
-          : (modeCapacity[mode] || 48);
-
-      // اس Tournament کے تمام Join Records حاصل کریں
       const joinsQuery = db
         .collection("joinRequests")
         .where("tournamentId", "==", tournamentId);
 
-      const joinsSnapshot = await tx.get(joinsQuery);
+      const joinsSnap = await transaction.get(joinsQuery);
 
-      // صرف کامیاب Join گنیں
-      const activeJoins = joinsSnapshot.docs.filter((doc) => {
-        const joinData = doc.data();
+      const inactiveStatuses = [
+        "rejected",
+        "cancelled",
+        "canceled",
+        "failed",
+        "deleted"
+      ];
 
-        const joinStatus = String(
-          joinData.status || "Joined"
+      const activeJoins = joinsSnap.docs.filter((doc) => {
+        const status = String(
+          doc.data().status || ""
         ).toLowerCase();
 
-        return ![
-          "rejected",
-          "cancelled",
-          "failed",
-          "deleted"
-        ].includes(joinStatus);
+        return !inactiveStatuses.includes(status);
       });
 
       const joinedCount = activeJoins.length;
 
-      // Tournament مکمل ہونے پر مزید Join بند
-      if (joinedCount >= maxPlayers) {
-        throw new Error("TOURNAMENT_FULL");
+      if (maxPlayers > 0 && joinedCount >= maxPlayers) {
+        throw new Error("This tournament is full.");
       }
 
-      // Balance / Coins
-      const balanceField =
+      const currentBalance = Number(
         user.balance !== undefined
-          ? "balance"
-          : "coins";
-
-      const balance = Number(
-        user[balanceField] || 0
+          ? user.balance
+          : user.coins || 0
       );
 
-      if (!Number.isFinite(balance) || balance < fee) {
-        throw new Error("INSUFFICIENT_COINS");
+      if (!Number.isFinite(currentBalance) || currentBalance < 0) {
+        throw new Error("Invalid wallet balance.");
       }
 
-      const newBalance = balance - fee;
+      if (currentBalance < fee) {
+        throw new Error("Insufficient wallet balance.");
+      }
 
-      // اگلا Slot Count
-      const newJoinedCount = joinedCount + 1;
+      const newBalance = currentBalance - fee;
+      const slotNumber = joinedCount + 1;
 
-      // Coins کٹیں
-      tx.update(userRef, {
-        [balanceField]: newBalance
-      });
+      const playerName =
+        user.displayName ||
+        user.name ||
+        decodedToken.name ||
+        "Player";
 
-      // Join Record بنائیں
-      tx.set(joinRef, {
+      const playerEmail =
+        user.email ||
+        decodedToken.email ||
+        "";
+
+      const tournamentTitle =
+        tournament.title ||
+        tournament.name ||
+        "Tournament";
+
+      const updateData = {
+        joinedCount: slotNumber
+      };
+
+      if (user.balance !== undefined) {
+        updateData.balance = newBalance;
+      } else {
+        updateData.coins = newBalance;
+      }
+
+      transaction.update(userRef, updateData);
+
+      transaction.set(joinRef, {
         playerUid: uid,
-        playerName:
-          user.displayName ||
-          decoded.name ||
-          "Player",
-
-        playerEmail:
-          user.email ||
-          decoded.email ||
-          "",
-
+        playerName: playerName,
+        playerEmail: playerEmail,
         tournamentId: tournamentId,
-
-        tournamentTitle:
-          tournament.title ||
-          tournament.game ||
-          "Tournament",
-
+        tournamentTitle: tournamentTitle,
         entryFee: fee,
-
         status: "Joined",
-
-        slotNumber: newJoinedCount,
-
-        createdAt:
-          admin.firestore.FieldValue.serverTimestamp()
+        slotNumber: slotNumber,
+        createdAt: admin.firestore.FieldValue.serverTimestamp()
       });
 
-      // Tournament کی Joined Count اپڈیٹ کریں
-      tx.update(tournamentRef, {
-        joinedCount: newJoinedCount
+      // Grant access to this tournament's room details.
+      transaction.set(accessRef, {
+        uid: uid,
+        playerUid: uid,
+        tournamentId: tournamentId,
+        joined: true,
+        createdAt: admin.firestore.FieldValue.serverTimestamp()
+      });
+
+      transaction.update(tournamentRef, {
+        joinedCount: slotNumber
       });
 
       return {
+        alreadyJoined: false,
         balance: newBalance,
         fee: fee,
-        joinedCount: newJoinedCount,
+        joinedCount: slotNumber,
         maxPlayers: maxPlayers,
-        slotNumber: newJoinedCount
+        slotNumber: slotNumber
       };
     });
 
-    return send(200, {
-      success: true,
-      message: "Tournament joined successfully",
-      deductedCoins: result.fee,
-      balance: result.balance,
-      joinedCount: result.joinedCount,
-      maxPlayers: result.maxPlayers,
-      slotNumber: result.slotNumber
-    });
-
-  } catch (error) {
-
-    const messages = {
-      ALREADY_JOINED:
-        "You have already joined this tournament",
-
-      USER_NOT_FOUND:
-        "Player account not found",
-
-      TOURNAMENT_NOT_FOUND:
-        "Tournament not found",
-
-      TOURNAMENT_CLOSED:
-        "Tournament is closed",
-
-      TOURNAMENT_FULL:
-        "Tournament is full. No slots available",
-
-      INVALID_FEE:
-        "Invalid entry fee",
-
-      INSUFFICIENT_COINS:
-        "You do not have enough coins"
+    return {
+      statusCode: 200,
+      headers,
+      body: JSON.stringify({
+        success: true,
+        message: result.alreadyJoined
+          ? "You have already joined this tournament."
+          : "Tournament joined successfully!",
+        alreadyJoined: result.alreadyJoined,
+        balance: result.balance,
+        deductedCoins: result.fee || 0,
+        joinedCount: result.joinedCount || null,
+        maxPlayers: result.maxPlayers || null,
+        slotNumber: result.slotNumber
+      })
     };
 
-    if (messages[error.message]) {
-      return send(400, {
-        error: messages[error.message]
-      });
-    }
-
+  } catch (error) {
     console.error("JOIN ERROR:", error);
 
-    return send(500, {
-      error: "Server error. Please try again."
-    });
+    return {
+      statusCode: 400,
+      headers,
+      body: JSON.stringify({
+        success: false,
+        message: error.message || "Unable to join tournament."
+      })
+    };
   }
 };
