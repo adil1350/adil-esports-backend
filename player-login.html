@@ -1,44 +1,307 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Player Login | ADIL ESPORTS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADIL ESPORTS | Player Login</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#080d18;color:white;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:18px}
-.login-box{width:100%;max-width:390px;background:#111a2b;border:1px solid #243b5c;border-radius:18px;padding:25px;box-shadow:0 0 25px #007bff22}
-.logo{text-align:center;font-size:27px;font-weight:bold;color:#24aaff;margin-bottom:7px}
-.sub{text-align:center;color:#a9b8cc;margin-bottom:25px}
-h2{text-align:center;margin:10px 0 20px}
-input{width:100%;padding:14px;margin:8px 0;background:#080f1d;border:1px solid #344762;border-radius:9px;color:white;font-size:15px;outline:none}
-button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:9px;background:#078cff;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-.google{background:#fff;color:#222}
-.msg{text-align:center;margin-top:14px;color:#ff7373;font-size:14px;min-height:20px}
-.switch{text-align:center;margin-top:18px;color:#b8c5d8;font-size:14px}
-.switch span{color:#29aaff;cursor:pointer;font-weight:bold}
+
+:root{
+--bg:#101018;
+--panel:#191923;
+--purple:#762bff;
+--neon:#a66cff;
+--silver:#d8d8e2;
+--muted:#aaa8b8;
+--line:#393247;
+}
+
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(ellipse at top,#281542,#101018 65%);
+color:white;
+font-family:Arial,sans-serif;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:18px;
+}
+
+.login-box{
+width:100%;
+max-width:390px;
+background:linear-gradient(145deg,#211a30,#171720);
+border:1px solid #60418e;
+border-radius:20px;
+padding:27px;
+box-shadow:0 0 35px #762bff30;
+}
+
+.logo{
+text-align:center;
+font-size:27px;
+font-weight:900;
+color:var(--silver);
+letter-spacing:1px;
+margin-bottom:7px;
+}
+
+.logo span{color:var(--neon)}
+
+.sub{
+text-align:center;
+color:#b9a5dc;
+font-size:11px;
+letter-spacing:3px;
+margin-bottom:27px;
+}
+
+.line{
+height:2px;
+width:75px;
+margin:0 auto 20px;
+background:linear-gradient(90deg,#762bff,#d8d8e2);
+border-radius:10px;
+}
+
+h2{
+text-align:center;
+margin:15px 0 20px;
+color:#d8d8e2;
+}
+
+.tabs{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.tab{
+width:50%;
+padding:12px;
+margin:0;
+border:1px solid #493568;
+border-radius:10px;
+background:#101018;
+color:#aaa8b8;
+font-size:14px;
+font-weight:bold;
+}
+
+.tab.active{
+background:linear-gradient(90deg,#6420d4,#a66cff);
+color:white;
+border-color:#a66cff;
+}
+
+input{
+width:100%;
+padding:14px;
+margin:8px 0;
+background:#101018;
+border:1px solid #493568;
+border-radius:10px;
+color:white;
+font-size:14px;
+outline:none;
+}
+
+input:focus{
+border-color:#a66cff;
+box-shadow:0 0 8px #762bff40;
+}
+
+.password-wrap{
+position:relative;
+width:100%;
+}
+
+.password-wrap input{
+padding-right:48px;
+}
+
+.eye{
+position:absolute;
+right:10px;
+top:50%;
+transform:translateY(-50%);
+width:32px;
+height:32px;
+margin:0;
+padding:0;
+background:transparent;
+color:#c7a8ff;
+font-size:19px;
+border:0;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:13px;
+border:0;
+border-radius:10px;
+background:linear-gradient(90deg,#6420d4,#a66cff);
+color:white;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+.forgot{
+display:block;
+text-align:right;
+color:#c7a8ff;
+font-size:12px;
+margin-top:12px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.or{
+display:flex;
+align-items:center;
+gap:12px;
+margin:20px 0 5px;
+color:#aaa8b8;
+font-size:12px;
+}
+
+.or:before,.or:after{
+content:"";
+height:1px;
+background:#493568;
+flex:1;
+}
+
+.google-btn{
+background:#f5f5f5;
+color:#222;
+border:1px solid #ddd;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+}
+
+.google-icon{
+font-size:19px;
+font-weight:bold;
+color:#4285F4;
+}
+
+.msg{
+text-align:center;
+margin-top:14px;
+color:#ff8585;
+font-size:13px;
+min-height:20px;
+line-height:1.5;
+word-break:break-word;
+}
+
+.switch{
+text-align:center;
+margin-top:20px;
+color:#aaa8b8;
+font-size:13px;
+}
+
+.switch span{
+color:#c7a8ff;
+cursor:pointer;
+font-weight:bold;
+}
+
+.footer{
+text-align:center;
+color:#777486;
+font-size:10px;
+margin-top:25px;
+letter-spacing:2px;
+}
 </style>
 </head>
+
 <body>
 
 <div class="login-box">
-  <div class="logo">🔥 ADIL ESPORTS</div>
-  <div class="sub">PLAYER ARENA</div>
 
-  <h2 id="heading">Player Login</h2>
+ <div class="logo">ADIL <span>ESPORTS</span></div>
+ <div class="sub">PLAYER ARENA</div>
+ <div class="line"></div>
 
-  <input id="name" type="text" placeholder="Player Name" style="display:none">
-  <input id="email" type="email" placeholder="Email Address">
-  <input id="password" type="password" placeholder="Password">
+ <div class="tabs">
+  <button type="button" class="tab active" id="loginTab" onclick="setMode(false)">LOGIN</button>
+  <button type="button" class="tab" id="registerTab" onclick="setMode(true)">REGISTER</button>
+ </div>
 
-  <button id="mainBtn" onclick="mainAction()">LOGIN</button>
-  <button class="google" onclick="googleLogin()">Continue with Google</button>
+ <h2 id="heading">Player Login</h2>
 
-  <div class="msg" id="msg"></div>
+ <input
+ id="name"
+ type="text"
+ placeholder="Username"
+ autocomplete="username"
+ style="display:none"
+ >
 
-  <div class="switch">
-    <span id="switchText" onclick="toggleMode()">Create New Account</span>
-  </div>
+ <input
+ id="email"
+ type="email"
+ placeholder="Email Address"
+ autocomplete="email"
+ >
+
+ <div class="password-wrap">
+  <input
+   id="password"
+   type="password"
+   placeholder="Password"
+   autocomplete="current-password"
+  >
+  <button type="button" class="eye" onclick="togglePassword('password',this)">👁</button>
+ </div>
+
+ <div class="password-wrap" id="confirmWrap" style="display:none">
+  <input
+   id="confirmPassword"
+   type="password"
+   placeholder="Confirm Password"
+   autocomplete="new-password"
+  >
+  <button type="button" class="eye" onclick="togglePassword('confirmPassword',this)">👁</button>
+ </div>
+
+ <span class="forgot" id="forgotBtn" onclick="forgotPassword()">Forgot Password?</span>
+
+ <button id="mainBtn" type="button" onclick="mainAction()">LOGIN</button>
+
+ <div id="googleArea">
+  <div class="or">OR</div>
+  <button type="button" class="google-btn" id="googleBtn" onclick="googleLogin()">
+   <span class="google-icon">G</span>
+   Continue with Google
+  </button>
+ </div>
+
+ <div class="msg" id="msg"></div>
+
+ <div class="switch">
+  <span id="switchText" onclick="toggleMode()">Create New Account</span>
+ </div>
+
+ <div class="footer">YOUR BATTLE. YOUR VICTORY.</div>
+
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -46,6 +309,7 @@ button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:9px;backgr
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
+
 const firebaseConfig={
  apiKey:"AIzaSyBdS8WGoFZxgApXn39m3zx1vWoH_DT7zbk",
  authDomain:"adil-esports.firebaseapp.com",
@@ -56,6 +320,7 @@ const firebaseConfig={
 };
 
 firebase.initializeApp(firebaseConfig);
+
 const auth=firebase.auth();
 const db=firebase.firestore();
 
@@ -64,129 +329,295 @@ const ADMIN_UID="aPO8ahYRZASu0DKQ0iiaW4SOuj83";
 let signupMode=false;
 let busy=false;
 
-function message(t){
- document.getElementById("msg").textContent=t;
+function message(t,color){
+ const el=document.getElementById("msg");
+ el.textContent=t;
+ el.style.color=color||"#ff8585";
 }
 
-function toggleMode(){
- signupMode=!signupMode;
- document.getElementById("heading").textContent=signupMode?"Create Player Account":"Player Login";
- document.getElementById("name").style.display=signupMode?"block":"none";
- document.getElementById("mainBtn").textContent=signupMode?"SIGN UP":"LOGIN";
- document.getElementById("switchText").textContent=signupMode?"Already have an account? Login":"Create New Account";
+function setBusy(value){
+ busy=value;
+
+ document.getElementById("mainBtn").disabled=value;
+ document.getElementById("googleBtn").disabled=value;
+ document.getElementById("loginTab").disabled=value;
+ document.getElementById("registerTab").disabled=value;
+ document.getElementById("forgotBtn").style.pointerEvents=value?"none":"auto";
+}
+
+function setMode(register){
+
+ if(busy)return;
+
+ signupMode=register;
+
+ document.getElementById("heading").textContent=
+ signupMode?"Create Player Account":"Player Login";
+
+ document.getElementById("name").style.display=
+ signupMode?"block":"none";
+
+ document.getElementById("confirmWrap").style.display=
+ signupMode?"block":"none";
+
+ document.getElementById("forgotBtn").style.display=
+ signupMode?"none":"block";
+
+ document.getElementById("googleArea").style.display=
+ signupMode?"none":"block";
+
+ document.getElementById("mainBtn").textContent=
+ signupMode?"CREATE ACCOUNT":"LOGIN";
+
+ document.getElementById("loginTab").classList.toggle("active",!signupMode);
+ document.getElementById("registerTab").classList.toggle("active",signupMode);
+
+ document.getElementById("switchText").textContent=
+ signupMode?"Already have an account? Login":"Create New Account";
+
+ document.getElementById("password").value="";
+ document.getElementById("confirmPassword").value="";
+
  message("");
 }
 
+function toggleMode(){
+ setMode(!signupMode);
+}
+
+function togglePassword(id,button){
+
+ const field=document.getElementById(id);
+
+ if(field.type==="password"){
+  field.type="text";
+  button.textContent="🙈";
+ }else{
+  field.type="password";
+  button.textContent="👁";
+ }
+
+}
+
 async function checkPlayer(user){
+
+ if(!user){
+  throw new Error("Login user not found.");
+ }
+
  if(user.uid===ADMIN_UID){
-   await auth.signOut();
-   throw new Error("Admin account Player Login par use nahi ho sakta.");
+  await auth.signOut();
+  throw new Error("Admin account cannot use Player Login.");
  }
 
  const ref=db.collection("users").doc(user.uid);
  const snap=await ref.get();
 
  if(!snap.exists){
-   await ref.set({
-     displayName:user.displayName||user.email.split("@")[0],
-     email:user.email||"",
-     role:"user",
-     status:"active",
-     blocked:false,
-     balance:0,
-     coins:0,
-     monthlyWins:0,
-     winnerPoints:0,
-     createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
+
+  await ref.set({
+   displayName:user.displayName||(user.email||"").split("@")[0],
+   email:user.email||"",
+   role:"user",
+   status:"active",
+   blocked:false,
+   balance:0,
+   coins:0,
+   monthlyWins:0,
+   winnerPoints:0,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
  }else{
-   const data=snap.data();
-   if(data.blocked===true || data.status==="blocked" || data.status==="disabled"){
-     await auth.signOut();
-     throw new Error("Your account has been blocked. Contact Admin.");
-   }
+
+  const data=snap.data();
+
+  if(data.blocked===true||
+  ["blocked","banned","disabled"].includes(data.status)){
+
+   await auth.signOut();
+
+   throw new Error("Your account has been blocked. Contact Admin.");
+  }
+
  }
+
+ message("Login successful! Opening Player Arena...","#5ee7a1");
 
  location.replace("index.html");
 }
 
 async function mainAction(){
+
  if(busy)return;
+
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
  const name=document.getElementById("name").value.trim();
+ const confirmPassword=document.getElementById("confirmPassword").value;
 
  if(!email||!password){
-   message("Email aur password enter karein.");
-   return;
- }
- if(signupMode&&!name){
-   message("Player name enter karein.");
-   return;
+  message("Email and password are required.");
+  return;
  }
 
- busy=true;
- message("Please wait...");
+ if(signupMode){
+
+  if(!name){
+   message("Please enter your username.");
+   return;
+  }
+
+  if(password.length<6){
+   message("Password must be at least 6 characters.");
+   return;
+  }
+
+  if(password!==confirmPassword){
+   message("Passwords do not match.");
+   return;
+  }
+
+ }
+
+ setBusy(true);
+ message("Please wait...","#c7a8ff");
 
  try{
-   let result;
-   if(signupMode){
-     result=await auth.createUserWithEmailAndPassword(email,password);
-     await db.collection("users").doc(result.user.uid).set({
-       displayName:name,
-       email:email,
-       role:"user",
-       status:"active",
-       blocked:false,
-       balance:0,
-       coins:0,
-       monthlyWins:0,
-       winnerPoints:0,
-       createdAt:firebase.firestore.FieldValue.serverTimestamp()
-     });
-   }else{
-     result=await auth.signInWithEmailAndPassword(email,password);
-   }
 
-   await checkPlayer(result.user);
+  let user;
+
+  if(signupMode){
+
+   const result=await auth.createUserWithEmailAndPassword(email,password);
+
+   user=result.user;
+
+   await user.updateProfile({
+    displayName:name
+   });
+
+   await db.collection("users").doc(user.uid).set({
+    displayName:name,
+    email:email,
+    role:"user",
+    status:"active",
+    blocked:false,
+    balance:0,
+    coins:0,
+    monthlyWins:0,
+    winnerPoints:0,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   },{merge:true});
+
+  }else{
+
+   const result=await auth.signInWithEmailAndPassword(email,password);
+
+   user=result.user;
+
+  }
+
+  await checkPlayer(user);
 
  }catch(e){
-   message(e.message||"Login failed.");
- }finally{
-   busy=false;
+
+  message(e.message||"Login failed.");
+  setBusy(false);
+
  }
+
 }
 
 async function googleLogin(){
+
  if(busy)return;
- busy=true;
- message("Opening Google Login...");
+
+ setBusy(true);
+ message("Connecting to Google...","#c7a8ff");
+
  try{
-   const provider=new firebase.auth.GoogleAuthProvider();
-   await auth.signInWithRedirect(provider);
+
+  const provider=new firebase.auth.GoogleAuthProvider();
+
+  provider.setCustomParameters({
+   prompt:"select_account"
+  });
+
+  const result=await auth.signInWithPopup(provider);
+
+  await checkPlayer(result.user);
+
  }catch(e){
-   busy=false;
-   message(e.message);
+
+  if(e.code==="auth/popup-closed-by-user"){
+   message("Google login window was closed.");
+  }else if(e.code==="auth/popup-blocked"){
+   message("Popup blocked. Please allow popups or open this page in Chrome.");
+  }else if(e.code==="auth/unauthorized-domain"){
+   message("This website domain is not authorized in Firebase.");
+  }else if(e.code==="auth/operation-not-allowed"){
+   message("Please enable Google Login in Firebase Authentication.");
+  }else{
+   message(e.message||"Google Login failed.");
+  }
+
+  setBusy(false);
+
  }
+
 }
 
-auth.getRedirectResult().then(async result=>{
- if(result.user){
-   await checkPlayer(result.user);
- }
-}).catch(e=>{
- message(e.message||"Google login failed.");
-});
+async function forgotPassword(){
 
-auth.onAuthStateChanged(async user=>{
- if(user){
-   try{
-     await checkPlayer(user);
-   }catch(e){
-     message(e.message);
-   }
+ if(busy)return;
+
+ const email=document.getElementById("email").value.trim();
+
+ if(!email){
+  message("Please enter your email address first.");
+  document.getElementById("email").focus();
+  return;
  }
-});
+
+ setBusy(true);
+ message("Sending password reset link...","#c7a8ff");
+
+ try{
+
+  await auth.sendPasswordResetEmail(email);
+
+  message("Reset link sent. Check your Inbox and Spam folder.","#5ee7a1");
+
+ }catch(e){
+
+  if(e.code==="auth/user-not-found"){
+   message("No account found with this email.");
+  }else if(e.code==="auth/invalid-email"){
+   message("Please enter a valid email.");
+  }else if(e.code==="auth/too-many-requests"){
+   message("Too many attempts. Try again later.");
+  }else{
+   message(e.message||"Reset email could not be sent.");
+  }
+
+ }finally{
+
+  setBusy(false);
+
+ }
+
+}
+
+/*
+ IMPORTANT:
+ No automatic onAuthStateChanged redirect.
+ Existing Firebase sessions will NOT automatically
+ send the player to index.html.
+ Redirect happens only after manual login/signup.
+*/
+
 </script>
+
 </body>
-  </html>
+</html>
