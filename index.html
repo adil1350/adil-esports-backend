@@ -6,227 +6,160 @@
 <title>ADIL ESPORTS | Player Arena</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#070d1c;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
-button{cursor:pointer;border:0;font-weight:bold}
-header{background:#101b31;padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #203b60;position:sticky;top:0;z-index:10}
-.brand{font-size:19px;font-weight:900;color:#24baff}
-.brand span{color:white}
-.header-right{display:flex;align-items:center;gap:10px}
-.avatar{width:37px;height:37px;border-radius:50%;background:linear-gradient(135deg,#087cff,#00d5ff);display:flex;align-items:center;justify-content:center;font-weight:bold}
-.container{max-width:750px;margin:auto;padding:16px}
-.welcome{font-size:21px;font-weight:bold;margin:10px 0 5px}
-.muted{color:#91a9c9;font-size:13px}
-.balance{background:linear-gradient(120deg,#0756b9,#008fd4,#063c78);padding:22px;border-radius:18px;margin:18px 0;box-shadow:0 8px 25px #008cff22}
-.balance small{color:#d1eaff}
-.balance h1{font-size:34px;margin:10px 0}
-.balance-actions{display:flex;gap:10px;margin-top:15px}
-.balance-actions button{flex:1;padding:12px;border-radius:10px;background:#fff;color:#0756b9}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 13px}
-.section-head h2{font-size:18px;margin:0}
-.section-head span{font-size:12px;color:#25baff}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
-.stat{background:#101b31;border:1px solid #203b60;border-radius:12px;padding:14px 8px;text-align:center}
-.stat b{display:block;color:#25baff;font-size:19px;margin-bottom:5px}
-.stat small{color:#9db4d4;font-size:11px}
-.announcement{background:#102b4c;border:1px solid #087cff;border-radius:12px;padding:14px;margin-top:16px;display:none;font-size:13px;line-height:1.5}
-.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
-.filters button{white-space:nowrap;padding:10px 13px;background:#101b31;color:#a9bfdc;border:1px solid #29466d;border-radius:20px;font-size:12px}
-.filters button.active{background:#087cff;color:white;border-color:#087cff}
-.tournament{background:#101b31;border:1px solid #203b60;border-radius:15px;padding:16px;margin-bottom:13px}
-.tournament-top{display:flex;justify-content:space-between;gap:10px}
-.tournament h3{margin:0 0 7px;color:#28baff;font-size:17px}
-.open{background:#123b36;color:#49e6a5;padding:6px 9px;border-radius:15px;font-size:10px;height:max-content}
-.closed{background:#46212b;color:#ff8293;padding:6px 9px;border-radius:15px;font-size:10px;height:max-content}
-.details{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}
-.detail{background:#091529;padding:11px;border-radius:9px}
-.detail small{display:block;color:#91a9c9;font-size:11px;margin-bottom:5px}
-.detail b{font-size:13px}
-.join-btn{width:100%;padding:13px;background:linear-gradient(90deg,#087cff,#00bfff);color:white;border-radius:10px;font-size:14px}
-.join-btn:disabled{opacity:.45;cursor:not-allowed}
-.empty{padding:25px;text-align:center;color:#9db4d4;background:#101b31;border-radius:12px}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:15px}
-.modal-box{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:#101b31;border:1px solid #29466d;border-radius:17px;padding:20px}
-.modal-box h2{margin-top:0;color:#25baff}
-.modal-box label{display:block;font-size:12px;color:#a9bfdc;margin:13px 0 6px}
-.modal-box input,.modal-box select{width:100%;padding:13px;background:#081326;border:1px solid #29466d;border-radius:9px;color:white;outline:none}
-.modal-actions{display:flex;gap:9px;margin-top:16px}
-.modal-actions button{flex:1;padding:13px;border-radius:9px}
-.primary{background:#087cff;color:white}
-.cancel{background:#273a55;color:white}
-#notice{position:fixed;top:75px;left:50%;transform:translateX(-50%);width:90%;max-width:450px;padding:13px;border-radius:10px;background:#123b36;color:#fff;text-align:center;z-index:50;display:none;font-size:13px}
-.history-item{background:#091529;padding:13px;border-radius:10px;margin-bottom:9px;display:flex;justify-content:space-between;gap:10px;font-size:12px}
-.history-item small{display:block;color:#91a9c9;margin-top:5px}
-.pending{color:#ffd36a}
-nav{position:fixed;bottom:0;left:0;right:0;background:#101b31;border-top:1px solid #203b60;display:flex;justify-content:space-around;padding:11px 4px;z-index:20}
-nav a{color:#9db4d4;text-decoration:none;text-align:center;font-size:11px;min-width:55px}
-nav a.active{color:#25baff}
-nav a span{display:block;font-size:20px;margin-bottom:3px}
-#splash{position:fixed;inset:0;background:#070d1c;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column}
-#splash h1{font-size:29px;color:#25baff}
-#splash h1 span{color:white}
-#splash p{color:#9db4d4;font-size:12px;letter-spacing:3px}
-.loader{width:145px;height:4px;background:#1b3455;border-radius:5px;overflow:hidden;margin-top:22px}
-.loader div{height:100%;width:0;background:#24baff;animation:load 5s linear forwards}
-@keyframes load{to{width:100%}}
+:root{--bg:#08070d;--panel:#15131d;--purple:#a855f7;--neon:#bd79ff;--silver:#d8d8e2;--muted:#aaa5b7;--line:#352b45}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;padding-bottom:95px}
+button{border:0;cursor:pointer;font-weight:bold;font-family:inherit}
+header{height:62px;background:#15131d;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:10}
+.brand{font-size:18px;font-weight:900;color:var(--silver)}.brand span{color:var(--neon)}
+.avatar,.profile-avatar{border-radius:50%;background:linear-gradient(135deg,#762bff,#bd79ff);display:grid;place-items:center;font-weight:bold;border:1px solid var(--neon)}
+.avatar{width:35px;height:35px}
+.container{max-width:720px;margin:auto;padding:13px}.page{display:none}.page.active{display:block}
+.welcome{font-size:20px;font-weight:bold;margin:8px 0 4px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.announcement{display:none;background:#211a30;border:1px solid var(--purple);border-radius:9px;padding:9px 0;margin:13px 0;overflow:hidden;color:#e1caff;font-size:12px;font-weight:bold}
+.announcement-track{display:flex;white-space:nowrap;width:max-content;animation:marquee 19s linear infinite}.announcement-track span{padding-right:55px}@keyframes marquee{to{transform:translateX(-50%)}}
+.balance{background:linear-gradient(115deg,#17121f,#382052 55%,#762bff);border:1px solid #a77aff;border-radius:15px;padding:17px;margin:15px 0;box-shadow:0 8px 24px #762bff35}
+.balance small{font-size:11px;color:#e2d5ff}.balance h1{font-size:29px;margin:7px 0}.balance-actions{display:flex;gap:9px;margin-top:13px}
+.balance-actions button{flex:1;padding:11px;border-radius:9px;background:#eee7ff;color:#5422a5;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 5px;text-align:center}
+.stat b{display:block;color:var(--neon);font-size:18px;margin-bottom:4px}.stat small{color:var(--muted);font-size:10px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 11px}.section-head h2{font-size:16px;margin:0}.section-head span{font-size:11px;color:var(--neon);cursor:pointer}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.category{background:linear-gradient(145deg,#211a30,#191923);border:1px solid #493568;border-radius:12px;padding:15px 5px;text-align:center;cursor:pointer}
+.category span{font-size:24px}.category b{display:block;font-size:11px;color:var(--neon);margin-top:7px}
+.tournament,.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;margin:11px 0}
+.tournament-top{display:flex;justify-content:space-between;gap:8px}.tournament h3{margin:0 0 5px;color:var(--neon);font-size:15px}
+.badge{padding:5px 8px;border-radius:20px;font-size:9px;font-weight:bold;height:max-content;white-space:nowrap}
+.open{background:#153c30;color:#62e8ae}.closed{background:#382238;color:#d6a0ff}.live{background:#321b48;color:#d1a1ff;border:1px solid #762bff}.upcoming{background:#30263d;color:#d8c0ff}
+.details{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:12px 0}.detail{background:#0e0e14;padding:9px;border-radius:8px;min-width:0}
+.detail small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.detail b{font-size:12px;overflow-wrap:anywhere}
+.join-btn{width:100%;padding:11px;background:linear-gradient(90deg,#6420d4,#a66cff);color:#fff;border-radius:9px;font-size:12px}.join-btn:disabled{opacity:.45;cursor:not-allowed}
+.empty{padding:22px 12px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed #493568;border-radius:11px;font-size:12px}
+.room-box{background:#17291f;border:1px solid #32714e;border-radius:10px;padding:11px;margin-top:10px}.room-box b{color:#71e5a8}.room-line{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:6px 0}.copy-btn{background:#275d42;color:white;padding:5px 9px;border-radius:6px;font-size:10px}
+.profile-avatar{width:65px;height:65px;font-size:26px;margin:auto}.center{text-align:center}.name{font-size:18px;font-weight:bold;margin-top:10px;color:var(--silver)}.email{color:var(--muted);font-size:12px;word-break:break-word}
+.profile-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.profile-stat{background:#0e0e14;padding:12px;border-radius:9px;text-align:center}.profile-stat b{display:block;color:var(--neon);font-size:19px;margin-bottom:4px}.profile-stat span{font-size:10px;color:var(--muted)}
+.payment-number{font-size:14px;color:#68e5a5;font-weight:bold;word-break:break-all}.notice{background:#0e0e14;padding:10px;border-radius:8px;color:#d0c9dc;font-size:11px;line-height:1.5;margin:10px 0;white-space:pre-line}
+label{display:block;font-size:11px;color:#c5bfc6;margin:11px 0 5px}input,select{width:100%;padding:11px;background:#0d0d13;border:1px solid #493568;border-radius:8px;color:white;outline:none;font-size:13px}
+input:focus,select:focus{border-color:var(--neon)}.wallet-tabs{display:flex;gap:8px}.wallet-tabs button{flex:1;background:#292438;color:#ddd;padding:10px;border-radius:8px;font-size:11px}.wallet-tabs button.active{background:#5422a5;color:white;border:1px solid var(--neon)}
+.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:9px 0}.method-btn{background:#101016;color:#ccc;border:1px solid #493568;border-radius:8px;padding:11px 5px;font-size:12px}.method-btn.active{background:#5422a5;border-color:var(--neon);color:white}
+.social-link{display:block;text-align:center;text-decoration:none;padding:11px;border-radius:8px;margin-top:8px;font-size:12px;font-weight:bold;color:white;background:#5422a5}.social-link.youtube{background:#7130c9}.social-link.whatsapp{background:#087f49}.social-link.tiktok{background:#171717;border:1px solid #777}.social-link.facebook{background:#1769aa}.social-link.instagram{background:#963779}
+.logout{background:#5422a5;color:white;width:100%;padding:12px;border-radius:8px}.history-item,.request{background:#0e0e14;padding:11px;border-radius:9px;margin-bottom:8px;display:flex;justify-content:space-between;gap:9px;font-size:11px;overflow-wrap:anywhere}
+.history-item small,.request small{display:block;color:var(--muted);margin-top:5px}.pending,.status{color:#ffd36a}
+#notice{position:fixed;top:72px;left:50%;transform:translateX(-50%);width:90%;max-width:420px;padding:12px;border-radius:9px;background:#263b2e;color:white;text-align:center;z-index:50;display:none;font-size:12px;box-shadow:0 5px 20px #0008}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#15131d;border-top:1px solid #60418e;display:flex;justify-content:space-around;align-items:center;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -5px 20px #762bff25}
+.bottom-nav a{color:#aaa8b8;text-decoration:none;text-align:center;font-size:9px;flex:1;cursor:pointer;white-space:nowrap;min-width:0}.bottom-nav a span{display:block;font-size:19px;margin-bottom:4px}.bottom-nav a.active{color:var(--neon)}
+#splash{position:fixed;inset:0;background:#08070d;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column}#splash h1{font-size:27px;color:var(--silver);margin-bottom:5px}#splash h1 span{color:var(--neon)}#splash p{color:#aaa;font-size:10px;letter-spacing:3px}
+.loader{width:135px;height:3px;background:#393247;border-radius:5px;overflow:hidden;margin-top:20px}.loader div{height:100%;width:0;background:#9b60ff;animation:load 2s linear forwards}@keyframes load{to{width:100%}}
+.player-progress{margin:12px 0;background:#0e0e14;border:1px solid var(--line);border-radius:9px;padding:10px}.progress-heading{display:flex;justify-content:space-between;gap:8px;font-size:11px;margin-bottom:8px}.progress-heading b{color:var(--neon)}
+.progress-track{height:9px;background:#30263d;border-radius:20px;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,#6420d4,#bd79ff);border-radius:20px;transition:width .3s}.progress-footer{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:10px;color:var(--muted)}
+.prize-contact{border:1px solid #236d48;background:#10251a;border-radius:10px;padding:12px;margin-top:10px}.prize-contact b{color:#71e5a8}.whatsapp-claim{display:block;text-decoration:none;text-align:center;background:#087f49;color:white;padding:12px;border-radius:8px;font-size:12px;font-weight:bold;margin-top:10px}
+@media(max-width:380px){.stats{gap:5px}.stat{padding:9px 3px}.category{padding:12px 3px}.category b{font-size:10px}.bottom-nav a{font-size:8px}.bottom-nav a span{font-size:17px}}
 </style>
 </head>
 <body>
-
-<div id="splash">
- <h1>ADIL <span>ESPORTS</span></h1>
- <p>YOUR BATTLE. YOUR VICTORY.</p>
- <div class="loader"><div></div></div>
-</div>
-
+<div id="splash"><h1>ADIL <span>ESPORTS</span></h1><p>YOUR BATTLE. YOUR VICTORY.</p><div class="loader"><div></div></div></div>
 <div id="notice"></div>
-
-<header>
- <div class="brand">ADIL <span>ESPORTS</span></div>
- <div class="header-right">
-  <div class="avatar" id="headAvatar">A</div>
- </div>
-</header>
-
+<header><div class="brand">ADIL <span>ESPORTS</span></div><div class="avatar" id="headAvatar">A</div></header>
 <div class="container">
- <div class="welcome">Welcome, <span id="playerName">Player</span> 👋</div>
- <div class="muted">Ready for your next victory?</div>
-
- <div class="balance">
-  <small>YOUR AVAILABLE BALANCE</small>
-  <h1>🪙 <span id="balance">0</span></h1>
-  <small>ADIL ESPORTS COINS</small>
-  <div class="balance-actions">
-   <button onclick="openWallet('deposit')">＋ Deposit</button>
-   <button onclick="openWallet('withdrawal')">↗ Withdraw</button>
-  </div>
- </div>
-
- <div class="stats">
-  <div class="stat"><b id="wins">0</b><small>Monthly Wins</small></div>
-  <div class="stat"><b id="points">0</b><small>Winner Points</small></div>
-  <div class="stat"><b id="joinedCount">0</b><small>My Matches</small></div>
- </div>
-
- <div class="announcement" id="announcement"></div>
-
- <div class="section-head">
-  <h2>🏆 Tournaments</h2>
-  <span id="tournamentCount">Loading...</span>
- </div>
-
- <div class="filters" id="filters">
-  <button class="active" onclick="setFilter('All',this)">All</button>
-  <button onclick="setFilter('BR Solo',this)">BR Solo</button>
-  <button onclick="setFilter('BR Duo',this)">BR Duo</button>
-  <button onclick="setFilter('BR Squad',this)">BR Squad</button>
-  <button onclick="setFilter('Clash Squad',this)">Clash Squad</button>
-  <button onclick="setFilter('Lone Wolf',this)">Lone Wolf</button>
- </div>
-
- <div id="tournamentList" style="margin-top:14px">
-  <div class="empty">Loading tournaments...</div>
- </div>
-
- <div class="section-head">
-  <h2>💳 Wallet History</h2>
-  <span onclick="loadWalletHistory()" style="cursor:pointer">Refresh</span>
- </div>
- <div id="walletHistory">
-  <div class="empty">Loading wallet requests...</div>
- </div>
+<section id="homePage" class="page active">
+<div class="welcome">Welcome, <span id="playerName">Player</span> 👋</div><div class="muted">Ready for your next victory?</div>
+<div class="announcement" id="announcement"><div class="announcement-track" id="announcementTrack"></div></div>
+<div class="balance"><small>YOUR AVAILABLE BALANCE</small><h1>Rs. <span id="balance">0</span></h1><small>AVAILABLE BALANCE</small><div class="balance-actions"><button onclick="goWallet('deposit')">＋ Deposit</button><button onclick="goWallet('withdrawal')">↗ Withdraw</button></div></div>
+<div class="stats"><div class="stat"><b id="wins">0</b><small>Monthly Wins</small></div><div class="stat"><b id="points">0</b><small>Winner Points</small></div><div class="stat"><b id="joinedCount">0</b><small>My Matches</small></div></div>
+<div class="section-head"><h2>🏆 Select Game Mode</h2></div>
+<div class="categories"><div class="category" onclick="openCategory('Lone Wolf')"><span>🐺</span><b>LONE WOLF</b></div><div class="category" onclick="openCategory('Battle Royale')"><span>🔥</span><b>BATTLE ROYALE</b></div><div class="category" onclick="openCategory('Clash Squad')"><span>⚔️</span><b>CLASH SQUAD</b></div></div>
+<div id="categoryArea" style="display:none"><div class="section-head"><h2 id="categoryTitle">Tournaments</h2><span onclick="closeCategory()">✕ Back</span></div><div id="categoryList"></div></div>
+</section>
+<section id="matchesPage" class="page"><div class="section-head"><h2>⚔️ My Matches</h2><span onclick="loadMyJoins()">↻ Refresh</span></div><p class="muted">Your joined tournaments and match room details.</p><div id="myMatchesList"><div class="empty">Loading your matches...</div></div></section>
+<section id="walletPage" class="page">
+<div class="section-head"><h2>💳 My Wallet</h2></div><div class="balance"><small>YOUR AVAILABLE BALANCE</small><h1>Rs. <span id="walletBalance">0</span></h1><small>AVAILABLE BALANCE</small></div>
+<div class="card"><div class="wallet-tabs"><button id="depositTab" class="active" onclick="showWalletForm('deposit')">DEPOSIT</button><button id="withdrawTab" onclick="showWalletForm('withdrawal')">WITHDRAW</button></div>
+<div id="depositForm"><div class="notice" id="depositLimitText">Waiting for Admin Approval. Deposit will be credited within 24 hours after verification.</div><h3 style="font-size:14px">💰 Select Deposit Method</h3>
+<div class="method-grid" id="depositMethods"><button class="method-btn active" data-method="JazzCash" onclick="chooseMethod('deposit','JazzCash')">📱 JazzCash</button><button class="method-btn" data-method="Easypaisa" onclick="chooseMethod('deposit','Easypaisa')">📱 Easypaisa</button></div>
+<div class="notice" id="depositPaymentInfo">Loading official payment details...</div>
+<label>Amount (Rs.)</label><input id="walletAmount" type="number" min="1" step="1" placeholder="Enter amount">
+<label>Bank / Wallet Name</label><input id="bankName" placeholder="Enter bank or wallet name">
+<label>Your Bank Account Name</label><input id="accountName" placeholder="Enter account holder name">
+<label>Your Account Number</label><input id="accountNumber" placeholder="Enter sending account number">
+<div class="notice">Send payment to the official account shown above. Your deposit request will remain Pending until Admin approval. After verification, deposit will be credited within 24 hours.</div>
 </div>
-
-<nav>
- <a href="index.html" class="active"><span>⌂</span>Home</a>
- <a href="my-match.html"><span>⚔</span>My Matches</a>
- <a href="#wallet" onclick="openWallet('deposit')"><span>🪙</span>Wallet</a>
- <a href="profile.html"><span>◉</span>Profile</a>
-</nav>
-
-<div class="modal" id="walletModal">
- <div class="modal-box">
-  <h2 id="walletTitle">Deposit Coins</h2>
-  <div class="muted" id="paymentInfo"></div>
-
-  <label>Amount (Coins)</label>
-  <input id="walletAmount" type="number" min="1" placeholder="Enter amount">
-
-  <label>Payment Method</label>
-  <select id="walletMethod"></select>
-
-  <label>Account Holder Name</label>
-  <input id="accountName" placeholder="Your account name">
-
-  <label>Account Number</label>
-  <input id="accountNumber" placeholder="Your wallet number">
-
-  <div id="receiptBox">
-   <label>Receipt URL (Optional)</label>
-   <input id="receiptUrl" placeholder="Paste receipt image link">
-  </div>
-
-  <div class="muted" id="walletNote" style="margin-top:12px;line-height:1.5"></div>
-
-  <div class="modal-actions">
-   <button class="cancel" onclick="closeWallet()">Cancel</button>
-   <button class="primary" id="walletSubmit" onclick="submitWallet()">SUBMIT REQUEST</button>
-  </div>
- </div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
+<div id="withdrawForm" style="display:none"><div class="notice" id="withdrawLimitText">Waiting for Admin Approval. Withdrawal amount is deducted immediately and held as Pending.</div><h3 style="font-size:14px">💸 Select Withdrawal Method</h3>
+<div class="method-grid" id="withdrawMethods"><button class="method-btn active" data-method="JazzCash" onclick="chooseMethod('withdrawal','JazzCash')">📱 JazzCash</button><button class="method-btn" data-method="Easypaisa" onclick="chooseMethod('withdrawal','Easypaisa')">📱 Easypaisa</button><button class="method-btn" data-method="UPaisa" onclick="chooseMethod('withdrawal','UPaisa')">💳 UPaisa</button><button class="method-btn" data-method="Nayapay" onclick="chooseMethod('withdrawal','Nayapay')">💳 NayaPay</button><button class="method-btn" data-method="SadaPay" onclick="chooseMethod('withdrawal','SadaPay')">💳 SadaPay</button></div>
+<label>Amount (Rs.)</label><input id="withdrawAmount" type="number" min="1" step="1" placeholder="Enter amount"><label>Account Holder Name</label><input id="withdrawName" placeholder="Enter account holder name"><label>Receiving Account Number</label><input id="withdrawNumber" placeholder="Enter receiving account number"></div>
+<div id="walletMessage" style="font-size:12px;margin-top:10px"></div><button class="join-btn" id="walletSubmit" onclick="submitWallet()">SUBMIT DEPOSIT REQUEST</button></div>
+<div class="section-head"><h2>📜 Wallet History</h2><span onclick="loadWalletHistory()">↻ Refresh</span></div><div id="walletHistory"><div class="empty">Loading wallet requests...</div></div>
+</section>
+<section id="profilePage" class="page">
+<h2 style="color:var(--neon);font-size:17px">🔥 PLAYER PROFILE</h2><div class="card center"><div class="profile-avatar" id="profileAvatar">P</div><div class="name" id="profileName">Loading...</div><div class="email" id="profileEmail"></div></div>
+<div class="card"><h3 style="font-size:14px;color:var(--neon)">📢 OFFICIAL ANNOUNCEMENT</h3><div class="notice" id="profileAnnouncement">Loading announcement...</div></div>
+<div class="card"><h3 style="font-size:14px">🏆 Player Statistics</h3><div class="profile-stats"><div class="profile-stat"><b id="profileBalance">Rs. 0</b><span>Available Balance</span></div><div class="profile-stat"><b id="profileWins">0</b><span>Monthly Wins</span></div><div class="profile-stat"><b id="profilePoints">0</b><span>Winner Points</span></div><div class="profile-stat"><b id="profileMatches">0</b><span>Joined Matches</span></div></div></div>
+<div class="card"><h3 style="font-size:14px">✏️ Edit Profile</h3><label>Player Name</label><input id="newName" maxlength="35" placeholder="Enter player name"><button class="join-btn" style="margin-top:10px" onclick="saveProfile()">SAVE PROFILE</button></div>
+<div class="card"><h3 style="font-size:14px">💳 Official Payment Details</h3><label>Account Title</label><div class="payment-number" id="accountTitle">Loading...</div><label>JazzCash Number</label><div class="payment-number" id="jazzCash">Loading...</div><label>Easypaisa Number</label><div class="payment-number" id="easypaisa">Loading...</div></div>
+<div class="card"><h3 style="font-size:14px">📲 Official Community</h3><label>WhatsApp Number</label><div class="payment-number" id="communityNumber">Not added yet</div>
+<div id="socialLinks"><a id="profileWhatsApp" class="social-link whatsapp" href="#" target="_blank" rel="noopener" style="display:none">📲 WHATSAPP CONTACT / GROUP</a><a id="profileYouTube" class="social-link youtube" href="#" target="_blank" rel="noopener" style="display:none">▶ YOUTUBE CHANNEL</a><a id="profileTikTok" class="social-link tiktok" href="#" target="_blank" rel="noopener" style="display:none">♪ TIKTOK ACCOUNT</a><a id="profileFacebook" class="social-link facebook" href="#" target="_blank" rel="noopener" style="display:none">f FACEBOOK PAGE</a><a id="profileInstagram" class="social-link instagram" href="#" target="_blank" rel="noopener" style="display:none">◎ INSTAGRAM PAGE</a></div><p class="muted" id="socialMessage">Loading official links...</p></div>
+<div class="card"><h3 style="font-size:14px">📜 My Wallet Requests</h3><div id="profileRequests">Loading requests...</div></div><div class="card"><button class="logout" onclick="logout()">LOG OUT</button></div>
+</section></div>
+<nav class="bottom-nav"><a class="active" data-nav="homePage" onclick="goPage('homePage')"><span>⌂</span>Home</a><a data-nav="matchesPage" onclick="goPage('matchesPage')"><span>⚔</span>Matches</a><a data-nav="deposit" onclick="goWallet('deposit')"><span>＋</span>Deposit</a><a data-nav="withdrawal" onclick="goWallet('withdrawal')"><span>↗</span>Withdraw</a><a data-nav="walletPage" onclick="goPage('walletPage')"><span>💳</span>Wallet</a><a data-nav="profilePage" onclick="goPage('profilePage')"><span>◉</span>Profile</a></nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig={
- apiKey:"AIzaSyBdS8WGoFZxgApXn39m3zx1vWoH_DT7zbk",
- authDomain:"adil-esports.firebaseapp.com",
- projectId:"adil-esports",
- storageBucket:"adil-esports.firebasestorage.app",
- messagingSenderId:"593405760479",
- appId:"1:593405760479:web:7f55fbc34aa07b76f5aa6a"
-};
-
+const firebaseConfig={apiKey:"AIzaSyBdS8WGoFZxgApXn39m3zx1vWoH_DT7zbk",authDomain:"adil-esports.firebaseapp.com",projectId:"adil-esports",storageBucket:"adil-esports.firebasestorage.app",messagingSenderId:"593405760479",appId:"1:593405760479:web:7f55fbc34aa07b76f5aa6a"};
 firebase.initializeApp(firebaseConfig);
-
-const auth=firebase.auth();
-const db=firebase.firestore();
-
+const auth=firebase.auth(),db=firebase.firestore();
 const JOIN_URL="https://adilesport.netlify.app/.netlify/functions/join";
-const ADMIN_UID="aPO8ahYRZASu0DKQ0iiaW4SOuj83";
-const PLAYER_LOGIN="player-login.html";
-
-let currentUser=null;
-let playerData={};
-let tournaments=[];
-let myJoinIds=new Set();
-let activeFilter="All";
-let walletType="deposit";
-let paymentSettings={};
-
-function notify(text){
- const n=document.getElementById("notice");
- n.innerText=text;
- n.style.display="block";
- setTimeout(()=>n.style.display="none",3500);
-}
-
-function money(n){
- return Number(n||0).toLocaleString();
-}
-
-function escapeText(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function timeText(value){
- if(!value)return "Not announced";
- if(value.toDate)return value.toDate().toLocaleString();
- const d=new Date(value);
- return isNaN(d.getTime())?String(value):d.toLocaleString();
+const WALLET_API="https://adilesport.netlify.app/.netlify/functions/wallet";
+const ADMIN_UID="aPO8ahYRZASu0DKQ0iiaW4SOuj83",PLAYER_LOGIN="player-login.html";
+let currentUser=null,playerData={},tournaments=[],myJoins=[],myJoinIds=new Set(),activeCategory="",walletType="deposit";
+let depositMethod="JazzCash",withdrawMethod="JazzCash",paymentSettings={},roomCache={};
+let communityWhatsAppNumber="",communityWhatsAppUrl="";
+let limits={minDeposit:100,maxDeposit:50000,minWithdrawal:100,maxWithdrawal:50000,dailyWithdrawalLimit:100000};
+function notify(message){const n=document.getElementById("notice");n.textContent=message;n.style.display="block";clearTimeout(window.noticeTimer);window.noticeTimer=setTimeout(()=>n.style.display="none",3500)}
+function money(n){const v=Number(n||0);return(Number.isFinite(v)?v:0).toLocaleString()}
+function show(id,value){const e=document.getElementById(id);if(e)e.textContent=value}
+function readPlayerBalance(d){const v=Number(d.balance??0);return Number.isFinite(v)&&v>=0?v:0}
+function timeDate(v){if(!v)return null;if(v.toDate)return v.toDate();if(typeof v==="number")return new Date(v);if(typeof v==="string"){const d=new Date(v);return isNaN(d.getTime())?null:d}if(v.seconds)return new Date(v.seconds*1000);return null}
+function timeText(v){const d=timeDate(v);return d?d.toLocaleString():"Not announced"}
+function escapeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function goPage(id,navKey){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));const p=document.getElementById(id);if(!p)return;p.classList.add("active");document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===(navKey||id)));if(id==="matchesPage")loadMyJoins();if(id==="walletPage")loadWalletHistory();if(id==="profilePage")loadProfileDetails();window.scrollTo(0,0)}
+function goWallet(type){showWalletForm(type);goPage("walletPage",type)}
+function updateBalance(){const b=money(readPlayerBalance(playerData));["balance","walletBalance"].forEach(id=>show(id,b));show("profileBalance","Rs. "+b);show("wins",money(playerData.monthlyWins));show("points",money(playerData.winnerPoints));show("profileWins",money(playerData.monthlyWins));show("profilePoints",money(playerData.winnerPoints))}
+async function refreshPlayerData(){if(!currentUser)return;const s=await db.collection("users").doc(currentUser.uid).get();if(s.exists){playerData=s.data()||{};updateBalance()}}
+auth.onAuthStateChanged(async user=>{if(!user){location.replace(PLAYER_LOGIN);return}if(user.uid===ADMIN_UID){await auth.signOut();location.replace(PLAYER_LOGIN);return}currentUser=user;try{const s=await db.collection("users").doc(user.uid).get();if(!s.exists)throw new Error("Player profile not found. Please login again.");playerData=s.data()||{};if(playerData.blocked===true||["blocked","banned","disabled"].includes(playerData.status)){alert("Your account has been blocked. Contact Admin.");await auth.signOut();location.replace(PLAYER_LOGIN);return}const name=playerData.displayName||user.displayName||"Player";show("playerName",name);show("profileName",name);show("profileEmail",user.email||"");show("headAvatar",name.charAt(0).toUpperCase());show("profileAvatar",name.charAt(0).toUpperCase());document.getElementById("newName").value=name;updateBalance();await Promise.all([loadTournaments(),loadMyJoins(),loadPaymentSettings(),loadLimits(),loadAnnouncement(),loadOfficialLinks()]);renderMyMatches();await loadWalletHistory();await loadProfileDetails()}catch(e){console.error(e);notify(e.message||"Unable to load account.")}});
+function statusOf(t){return String(t.status||t.Status||"Open").toLowerCase()}
+function isOpen(t){return["open","active"].includes(statusOf(t))}
+function modeOf(t){return String(t.mode||t.Mode||"").toLowerCase()}
+function matchStatusOf(t){return String(t.matchStatus||"Upcoming").toLowerCase()}
+function categoryMatches(t,c){const m=modeOf(t);if(c==="Lone Wolf")return m.includes("lone wolf")||m.includes("lonewolf");if(c==="Battle Royale")return m.includes("br")||m.includes("battle royale")||m.includes("solo")||m.includes("duo")||m.includes("squad");if(c==="Clash Squad")return m.includes("clash");return false}
+async function loadTournaments(){try{const s=await db.collection("tournaments").get();tournaments=s.docs.map(d=>({id:d.id,...d.data()}));tournaments.sort((a,b)=>(timeDate(b.createdAt)?.getTime()||0)-(timeDate(a.createdAt)?.getTime()||0));if(activeCategory)renderCategory();renderMyMatches()}catch(e){console.error(e);document.getElementById("categoryList").innerHTML='<div class="empty">Unable to load tournaments: '+escapeText(e.message)+'</div>'}}
+function openCategory(c){activeCategory=c;document.getElementById("categoryArea").style.display="block";show("categoryTitle","🏆 "+c+" Tournaments");renderCategory();document.getElementById("categoryArea").scrollIntoView({behavior:"smooth"})}
+function closeCategory(){activeCategory="";document.getElementById("categoryArea").style.display="none"}
+function renderCategory(){const box=document.getElementById("categoryList"),items=tournaments.filter(t=>categoryMatches(t,activeCategory));if(!items.length){box.innerHTML='<div class="empty">No tournaments available in this category.</div>';return}box.innerHTML="";items.forEach(t=>{const joined=myJoinIds.has(t.id),open=isOpen(t),fee=Number(t.entryFee??t.fee??t.entry_fee??0),ms=matchStatusOf(t),max=Number(t.maxPlayers||0),count=Math.max(0,Number(t.joinedCount||0)),hasLimit=Number.isFinite(max)&&max>0,full=hasLimit&&count>=max,remaining=hasLimit?Math.max(0,max-count):null,pct=hasLimit?Math.min(100,Math.round(count/max*100)):0;const card=document.createElement("div");card.className="tournament";const top=document.createElement("div");top.className="tournament-top";const title=document.createElement("div"),h=document.createElement("h3"),game=document.createElement("div");h.textContent=t.title||"Tournament";game.className="muted";game.textContent=t.game||"Free Fire";title.append(h,game);const badge=document.createElement("span");badge.className="badge "+(full?"closed":open?"open":"closed");badge.textContent=full?"FULL":open?"JOIN OPEN":"CLOSED";top.append(title,badge);card.append(top);const details=document.createElement("div");details.className="details";[["Mode",t.mode||t.Mode||"Other"],["Match Status",ms.toUpperCase()],["Entry Fee","Rs. "+money(fee)],["Prize Pool","Rs. "+money(t.prizePool)],["Maximum Players",hasLimit?max:"Not specified"],["Match Time",timeText(t.time)]].forEach(([l,v])=>{const d=document.createElement("div");d.className="detail";const s=document.createElement("small"),b=document.createElement("b");s.textContent=l;b.textContent=v;d.append(s,b);details.append(d)});card.append(details);const progress=document.createElement("div");progress.className="player-progress";const heading=document.createElement("div");heading.className="progress-heading";const label=document.createElement("span"),number=document.createElement("b");label.textContent="Players Joined";number.textContent=hasLimit?count+" / "+max:count+" Joined";heading.append(label,number);const track=document.createElement("div");track.className="progress-track";const fill=document.createElement("div");fill.className="progress-fill";fill.style.width=pct+"%";track.append(fill);const foot=document.createElement("div");foot.className="progress-footer";const left=document.createElement("span"),right=document.createElement("span");left.textContent=count+" Players Joined";right.textContent=hasLimit?remaining+" Seats Left":"Seats: Not specified";if(full)right.textContent="FULL";foot.append(left,right);progress.append(heading,track,foot);card.append(progress);const btn=document.createElement("button");btn.className="join-btn";btn.textContent=joined?"✓ ALREADY JOINED":full?"TOURNAMENT FULL":open?"JOIN TOURNAMENT":"TOURNAMENT CLOSED";btn.disabled=joined||full||!open;btn.onclick=()=>joinTournament(t.id,t.title||"Tournament",fee);card.append(btn);box.append(card)})}
+async function joinTournament(id,title,fee){if(!currentUser)return;if(!confirm("Join "+title+"?\nEntry Fee: Rs. "+money(fee)))return;try{notify("Joining tournament...");const token=await currentUser.getIdToken(true),r=await fetch(JOIN_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({tournamentId:id})}),d=await r.json();if(!r.ok)throw new Error(d.error||d.message||"Tournament join failed");await refreshPlayerData();notify("Tournament joined successfully!");await Promise.all([loadMyJoins(),loadTournaments()])}catch(e){console.error(e);notify(e.message)}}
+async function loadMyJoins(){if(!currentUser)return;try{const s=await db.collection("joinRequests").where("playerUid","==",currentUser.uid).get();myJoins=s.docs.map(d=>({id:d.id,...d.data()}));myJoinIds=new Set(myJoins.map(j=>j.tournamentId).filter(Boolean));show("joinedCount",s.size);show("profileMatches",s.size);renderMyMatches();if(activeCategory)renderCategory()}catch(e){console.error("Join records:",e);document.getElementById("myMatchesList").innerHTML='<div class="empty">Unable to load matches. '+escapeText(e.message)+'</div>'}}
+async function getRoom(id){if(roomCache[id])return roomCache[id];const s=await db.collection("tournamentRooms").doc(id).get(),d=s.exists?s.data():null;roomCache[id]=d;return d}
+function renderMyMatches(){const box=document.getElementById("myMatchesList");if(!currentUser)return;if(!myJoins.length){box.innerHTML='<div class="empty">You have not joined any matches yet.</div>';return}const byId=new Map(tournaments.map(t=>[t.id,t]));box.innerHTML="";myJoins.forEach(j=>{const t=byId.get(j.tournamentId),title=j.tournamentTitle||j.title||t?.title||"Joined Tournament",mode=t?.mode||t?.Mode||j.mode||"",matchTime=t?.time||j.time||j.matchTime||j.tournamentTime,ms=matchStatusOf(t||{}),card=document.createElement("div");card.className="tournament";const h=document.createElement("h3");h.textContent=title;card.append(h);const sub=document.createElement("div");sub.className="muted";sub.textContent=(t?.game||"Free Fire")+" • "+mode;card.append(sub);const details=document.createElement("div");details.className="details";[["Entry Fee","Rs. "+money(t?.entryFee??t?.fee??j.entryFee??0)],["Match Time",timeText(matchTime)],["Join Status",j.status||"Joined"],["Match Status",ms.toUpperCase()]].forEach(([l,v])=>{const d=document.createElement("div");d.className="detail";const s=document.createElement("small"),b=document.createElement("b");s.textContent=l;b.textContent=v;d.append(s,b);details.append(d)});card.append(details);const state=document.createElement("div");state.className="badge "+(ms==="live"?"live":"upcoming");state.textContent=ms==="live"?"● MATCH LIVE":"◷ UPCOMING";card.append(state);
+if(ms==="live"&&j.tournamentId){const room=document.createElement("div");room.className="room-box";room.innerHTML="<b>🔐 ROOM DETAILS</b><div class='muted' style='margin-top:5px'>Loading room information...</div>";card.append(room);getRoom(j.tournamentId).then(r=>{if(!room.isConnected)return;if(!r){room.innerHTML="<b>🔐 ROOM DETAILS</b><div class='muted'>Room details not added by Admin yet.</div>";return}room.innerHTML="";const hd=document.createElement("b");hd.textContent="🔐 ROOM DETAILS";room.append(hd);[["Room ID",r.roomId],["Password",r.roomPassword]].forEach(([lab,val])=>{const line=document.createElement("div");line.className="room-line";const text=document.createElement("span");text.textContent=lab+": "+(val||"Not added");const copy=document.createElement("button");copy.className="copy-btn";copy.textContent="COPY";copy.onclick=()=>copyText(val||"");line.append(text,copy);room.append(line)})}).catch(e=>{if(room.isConnected)room.innerHTML="<b>Room details unavailable.</b><div class='muted'>Permission rules may need updating.</div>";console.log("Room read:",e)})}
+const claim=document.createElement("div");claim.className="prize-contact";const titleEl=document.createElement("b");titleEl.textContent="🏆 WIN & CLAIM";const msg=document.createElement("div");msg.className="muted";msg.style.marginTop="6px";msg.textContent="If you win this match, contact us on WhatsApp to claim your prize.";claim.append(titleEl,msg);if(communityWhatsAppNumber){const n=document.createElement("div");n.className="payment-number";n.style.marginTop="8px";n.textContent=communityWhatsAppNumber;claim.append(n);const a=document.createElement("a");a.className="whatsapp-claim";a.href=communityWhatsAppUrl||"#";a.target="_blank";a.rel="noopener";a.textContent="📲 CONTACT ON WHATSAPP";if(!communityWhatsAppUrl){a.removeAttribute("href");a.style.opacity=".5";a.textContent="WHATSAPP NUMBER NOT AVAILABLE"}claim.append(a)}else{const missing=document.createElement("div");missing.className="muted";missing.style.marginTop="8px";missing.textContent="Admin has not added the Community WhatsApp number yet.";claim.append(missing)}card.append(claim);box.append(card)})}
+function copyText(v){if(!v){notify("Nothing to copy.");return}if(navigator.clipboard?.writeText)navigator.clipboard.writeText(String(v)).then(()=>notify("Copied!")).catch(()=>notify("Copy failed."));else notify("Copy is not supported in this browser.")}
+async function loadPaymentSettings(){try{const s=await db.collection("settings").doc("payment").get();paymentSettings=s.exists?s.data()||{}:{};show("accountTitle",paymentSettings.accountTitle||"FAIZAN ADIL");show("jazzCash",paymentSettings.jazzCash||"Not added by Admin");show("easypaisa",paymentSettings.easypaisa||"Not added by Admin");updateDepositPaymentInfo()}catch(e){console.log("Payment settings:",e)}}
+function updateDepositPaymentInfo(){const n=depositMethod==="JazzCash"?paymentSettings.jazzCash:paymentSettings.easypaisa;show("depositPaymentInfo","OFFICIAL "+depositMethod.toUpperCase()+" ACCOUNT\nAccount Title: "+(paymentSettings.accountTitle||"FAIZAN ADIL")+"\nAccount Number: "+(n||"Not configured by Admin")+"\n\nPlease send payment to this account.")}
+async function loadAnnouncement(){try{const s=await db.collection("settings").doc("announcement").get(),d=s.exists?s.data():{},m=String(d.message||d.text||"").trim(),box=document.getElementById("announcement"),track=document.getElementById("announcementTrack");if(m){track.innerHTML="";for(let i=0;i<2;i++){const sp=document.createElement("span");sp.textContent="📢 ADIL ESPORTS ANNOUNCEMENT: "+m;track.append(sp)}box.style.display="block";show("profileAnnouncement",m)}else{box.style.display="none";show("profileAnnouncement","No announcement from Admin yet.")}}catch(e){console.log(e);show("profileAnnouncement","Unable to load announcement.")}}
+function chooseMethod(type,method){if(type==="deposit")depositMethod=method;else withdrawMethod=method;const id=type==="deposit"?"depositMethods":"withdrawMethods";document.querySelectorAll("#"+id+" .method-btn").forEach(b=>b.classList.toggle("active",b.dataset.method===method));if(type==="deposit")updateDepositPaymentInfo()}
+function showWalletForm(type){walletType=type;const dep=type==="deposit";document.getElementById("depositForm").style.display=dep?"block":"none";document.getElementById("withdrawForm").style.display=dep?"none":"block";document.getElementById("depositTab").classList.toggle("active",dep);document.getElementById("withdrawTab").classList.toggle("active",!dep);document.getElementById("walletMessage").textContent="";document.getElementById("walletSubmit").textContent=dep?"SUBMIT DEPOSIT REQUEST":"SUBMIT WITHDRAWAL REQUEST";updateDepositPaymentInfo()}
+async function loadLimits(){try{const s=await db.collection("settings").doc("walletLimits").get();if(s.exists){const d=s.data();limits={minDeposit:Number(d.minDeposit??100),maxDeposit:Number(d.maxDeposit??50000),minWithdrawal:Number(d.minWithdrawal??100),maxWithdrawal:Number(d.maxWithdrawal??50000),dailyWithdrawalLimit:Number(d.dailyWithdrawalLimit??100000)}}}catch(e){console.log(e)}show("depositLimitText","Minimum: Rs. "+money(limits.minDeposit)+" | Maximum: Rs. "+money(limits.maxDeposit)+". Waiting for Admin Approval. Deposit will be credited within 24 hours after verification.");show("withdrawLimitText","Minimum: Rs. "+money(limits.minWithdrawal)+" | Maximum: Rs. "+money(limits.maxWithdrawal)+" | Daily: Rs. "+money(limits.dailyWithdrawalLimit)+". Waiting for Admin Approval. Amount is deducted immediately and held Pending after submission.")}
+async function submitWallet(){if(!currentUser)return;const dep=walletType==="deposit",amount=Number(document.getElementById(dep?"walletAmount":"withdrawAmount").value),method=dep?depositMethod:withdrawMethod,accountName=document.getElementById(dep?"accountName":"withdrawName").value.trim(),accountNumber=document.getElementById(dep?"accountNumber":"withdrawNumber").value.trim(),bankName=dep?document.getElementById("bankName").value.trim():"",min=dep?limits.minDeposit:limits.minWithdrawal,max=dep?limits.maxDeposit:limits.maxWithdrawal;if(!Number.isInteger(amount)||amount<=0){walletMessage("Enter a valid whole amount.","#ff7777");return}if(amount<min||amount>max){walletMessage("Amount must be between Rs. "+money(min)+" and Rs. "+money(max)+".","#ff7777");return}if(!accountName||!accountNumber||(dep&&!bankName)){walletMessage(dep?"Enter bank/wallet name, account holder name and account number.":"Enter account holder name and account number.","#ff7777");return}if(!dep&&amount>readPlayerBalance(playerData)){walletMessage("Insufficient available balance.","#ff7777");return}const btn=document.getElementById("walletSubmit");if(btn.disabled)return;btn.disabled=true;btn.textContent="PLEASE WAIT...";try{if(dep){const data={uid:currentUser.uid,email:currentUser.email||"",type:"deposit",method,amount,bankName,accountName,accountNumber,status:"Pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()};await db.collection("walletRequests").add(data)}else{const token=await currentUser.getIdToken(true),r=await fetch(WALLET_API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action:"withdraw",amount,method,accountName,accountNumber})});let d={};try{d=await r.json()}catch(e){throw new Error("Invalid response from wallet server.")}if(!r.ok||d.success===false)throw new Error(d.error||d.message||"Withdrawal request failed.");await refreshPlayerData()}walletMessage(dep?"Deposit request submitted. Waiting for Admin Approval. After verification, deposit will be credited within 24 hours.":"Withdrawal submitted. Waiting for Admin Approval. Amount deducted and moved to Pending.","#5ee7a1");document.getElementById(dep?"walletAmount":"withdrawAmount").value="";document.getElementById(dep?"accountName":"withdrawName").value="";document.getElementById(dep?"accountNumber":"withdrawNumber").value="";if(dep)document.getElementById("bankName").value="";await loadWalletHistory();await loadProfileRequests()}catch(e){console.error("Wallet error:",e);walletMessage(e.message||"Wallet request failed.","#ff7777")}finally{btn.disabled=false;btn.textContent=dep?"SUBMIT DEPOSIT REQUEST":"SUBMIT WITHDRAWAL REQUEST"}}
+function walletMessage(m,c){const e=document.getElementById("walletMessage");e.textContent=m;e.style.color=c||"#5ee7a1"}
+async function getWalletRecords(){const s=await db.collection("walletRequests").where("uid","==",currentUser.uid).get(),a=s.docs.map(d=>({id:d.id,...d.data()}));a.sort((x,y)=>(timeDate(y.createdAt)?.getTime()||0)-(timeDate(x.createdAt)?.getTime()||0));return a}
+function makeRequestElement(r){const item=document.createElement("div");item.className="history-item";const l=document.createElement("div"),title=document.createElement("b"),sub=document.createElement("small");title.textContent=(r.type||"Request").toUpperCase()+" • "+(r.method||"");sub.textContent=timeText(r.createdAt);l.append(title,sub);const right=document.createElement("div");right.style.textAlign="right";const amount=document.createElement("b"),status=document.createElement("small");amount.textContent="Rs. "+money(r.amount);status.className=String(r.status||"Pending").toLowerCase()==="pending"?"pending":"";status.textContent=r.status||"Pending";right.append(amount,status);item.append(l,right);return item}
+async function loadWalletHistory(){if(!currentUser)return;const box=document.getElementById("walletHistory");try{const a=await getWalletRecords();box.innerHTML="";if(!a.length){box.innerHTML='<div class="empty">No wallet requests yet.</div>';return}a.forEach(r=>box.append(makeRequestElement(r)))}catch(e){box.innerHTML='<div class="empty">'+escapeText(e.message)+'</div>'}}
+async function loadProfileRequests(){const box=document.getElementById("profileRequests");try{const a=await getWalletRecords();box.innerHTML="";if(!a.length){box.textContent="No wallet requests yet.";return}a.slice(0,30).forEach(r=>{const d=document.createElement("div");d.className="request";const l=document.createElement("div"),t=document.createElement("b"),amount=document.createElement("div"),status=document.createElement("div");t.textContent=(r.type||"Request").toUpperCase()+" - "+(r.method||"");amount.textContent="Amount: Rs. "+money(r.amount);status.className="status";status.textContent="Status: "+(r.status||"Pending");l.append(t,amount,status);if(r.type==="deposit"){const meta=document.createElement("small");meta.textContent="Bank / Wallet: "+(r.bankName||"—")+" | Account Name: "+(r.accountName||"—")+" | Account Number: "+(r.accountNumber||"—");l.append(meta)}d.append(l);box.append(d)})}catch(e){box.textContent="Could not load requests: "+e.message}}
+async function loadProfileDetails(){if(!currentUser)return;const n=playerData.displayName||currentUser.displayName||"Player";show("profileName",n);show("profileEmail",currentUser.email||"");show("profileAvatar",n.charAt(0).toUpperCase());document.getElementById("newName").value=n;updateBalance();show("profileMatches",myJoins.length);await loadProfileRequests()}
+async function saveProfile(){if(!currentUser)return;const n=document.getElementById("newName").value.trim();if(n.length<3){notify("Name must be at least 3 characters.");return}try{await db.collection("users").doc(currentUser.uid).update({displayName:n});playerData.displayName=n;show("playerName",n);show("profileName",n);show("headAvatar",n.charAt(0).toUpperCase());show("profileAvatar",n.charAt(0).toUpperCase());notify("Profile updated successfully!")}catch(e){notify("Profile update error: "+e.message)}}
+function validExternalLink(v){if(!v)return"";try{const u=new URL(v);if(u.protocol==="https:"||u.protocol==="http:")return u.href}catch(e){}return""}
+async function loadOfficialLinks(){const links=[["whatsappLink","profileWhatsApp"],["youtubeLink","profileYouTube"],["tiktokLink","profileTikTok"],["facebookLink","profileFacebook"],["instagramLink","profileInstagram"]];try{const s=await db.collection("settings").doc("support").get();if(!s.exists){links.forEach(x=>document.getElementById(x[1]).style.display="none");show("socialMessage","Official links have not been added by Admin yet.");return}const d=s.data();communityWhatsAppNumber=String(d.whatsapp||"").trim();const clean=communityWhatsAppNumber.replace(/\D/g,"");communityWhatsAppUrl=validExternalLink(d.whatsappLink)||(clean?"https://wa.me/"+clean:"");show("communityNumber",communityWhatsAppNumber||"Not added yet");links.forEach(([field,id])=>{const el=document.getElementById(id);let url=validExternalLink(d[field]);if(field==="whatsappLink"&&!url&&communityWhatsAppNumber)url=communityWhatsAppUrl;if(url){el.href=url;el.style.display="block"}else el.style.display="none"});const any=links.some(([field])=>validExternalLink(d[field])||(field==="whatsappLink"&&communityWhatsAppNumber));show("socialMessage",any?"Official ADIL ESPORTS social links.":"Official links have not been added by Admin yet.");if(document.getElementById("matchesPage").classList.contains("active"))renderMyMatches()}catch(e){links.forEach(x=>document.getElementById(x[1]).style.display="none");show("socialMessage","Could not load official links.")}}
+async function logout(){try{await auth.signOut();location.replace(PLAYER_LOGIN)}catch(e){alert(e.message)}}
+window.addEventListener("load",()=>setTimeout(()=>{document.getElementById("splash").style.display="none"},2000));
+setInterval(()=>{if(currentUser){loadTournaments();loadAnnouncement();loadOfficialLinks();if(document.getElementById("matchesPage").classList.contains("active"))loadMyJoins()}},60000);
+</script>
+</body>
+                                              </html> return isNaN(d.getTime())?String(value):d.toLocaleString();
 }
 
 function statusOf(t){
